@@ -3,171 +3,473 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>POWER FITNESS MXL | Gimnasio en Condesa, Mexicali, B.C.</title>
-  <meta name="description" content="POWER FITNESS MXL en P.º de las Bárcenas 200-Loc 4, Condesa, 21395 Mexicali, B.C. Abierto hasta las 11:00 p.m. Entrenamiento, pesas, máquinas y coaches." />
-  <link rel="stylesheet" href="./styles.css" />
+  <title>POWER FITNESS MXL | Condesa, Mexicali</title>
+  <meta name="description" content="POWER FITNESS MXL en Condesa, Mexicali. Abierto hasta las 11:00 p.m. Pesas, máquinas, coaches y espacio inclusivo." />
+  <style>
+    :root {
+      --bg: #09090b;
+      --panel: #121217;
+      --line: #27272f;
+      --ink: #fafafa;
+      --sub: #a1a1aa;
+      --volt: #8b5cf6;
+      --volt-bright: #a78bfa;
+      --glow: rgba(139, 92, 246, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Header minimalista de una sola línea */
+    .head {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .head-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.98rem;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sub);
+    }
+    .nav a:hover { color: var(--ink); }
+    .pill-cta {
+      background: var(--volt);
+      color: #fff !important;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .pill-cta:hover { background: var(--volt-bright); color: #09090b !important; }
+
+    /* Hero asimétrico con insignia de logo */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 78% 35%, var(--glow), transparent 48%),
+        linear-gradient(180deg, #11101a 0%, var(--bg) 100%);
+    }
+    .hero-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 76px 24px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--volt-bright);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      line-height: 0.98;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--volt-bright); }
+    .hero p {
+      color: var(--sub);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn-primary {
+      background: var(--volt);
+      color: #fff;
+      padding: 13px 22px;
+      border-radius: 6px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.85rem;
+    }
+    .btn-ghost {
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 13px 22px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .emblem-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 0 60px var(--glow);
+    }
+    .emblem-box img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px;
+      margin: 0 auto 16px;
+      display: block;
+    }
+    .spec-list {
+      list-style: none;
+      text-align: left;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      font-size: 0.88rem;
+    }
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #1c1c24;
+    }
+    .spec-list span:first-child { color: var(--sub); }
+    .spec-list span:last-child { font-weight: 700; color: var(--ink); }
+
+    /* Franja de datos en fila */
+    .strip {
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+    .strip-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .strip-cell {
+      padding: 22px 24px;
+      border-right: 1px solid var(--line);
+    }
+    .strip-cell:last-child { border-right: none; }
+    .strip-num { font-size: 1.5rem; font-weight: 900; color: var(--volt-bright); }
+    .strip-lbl { font-size: 0.84rem; color: var(--sub); }
+
+    /* Filas numeradas de piso de entrenamiento */
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 72px 24px; }
+    .sec-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-top h2 {
+      font-size: 1.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .sec-top small { color: var(--sub); }
+
+    .rows { border-top: 1px solid var(--line); }
+    .row-item {
+      display: grid;
+      grid-template-columns: 72px 1fr 2fr;
+      gap: 20px;
+      padding: 22px 8px;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+    .row-idx {
+      font-weight: 900;
+      color: var(--volt-bright);
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+    }
+    .row-title { font-weight: 800; font-size: 1.05rem; text-transform: uppercase; }
+    .row-desc { color: var(--sub); font-size: 0.94rem; }
+
+    /* Bandas de reseñas sin tarjetas flotantes */
+    .quotes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .quote-block {
+      border-left: 3px solid var(--volt);
+      padding-left: 18px;
+    }
+    .quote-block p { font-size: 0.96rem; margin-bottom: 10px; color: #e4e4e7; }
+    .quote-block cite { font-style: normal; font-size: 0.82rem; color: var(--sub); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* Sección dividida: contacto + mapa */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sub);
+      margin-bottom: 6px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .map-box {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      min-height: 360px;
+    }
+    .map-box iframe { width: 100%; height: 100%; min-height: 360px; border: 0; filter: invert(92%) hue-rotate(195deg) contrast(95%); }
+
+    .foot {
+      border-top: 1px solid var(--line);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--sub);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .split, .quotes { grid-template-columns: 1fr; }
+      .strip-grid { grid-template-columns: repeat(2, 1fr); }
+      .row-item { grid-template-columns: 56px 1fr; }
+      .row-desc { grid-column: 1 / -1; }
+      .nav a:not(.pill-cta) { display: none; }
+    }
+  </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="topbar-inner">
-      <span>📍 P.º de las Bárcenas 200-Loc 4, Condesa, 21395 Mexicali, B.C.</span>
-      <span>🕒 Abierto · Cierra a las 11:00 p.m. · 📞 686 152 6988</span>
-    </div>
-  </div>
-
-  <header class="navbar">
-    <div class="nav-inner">
-      <a class="logo" href="./index.html">
-        <img class="logo-img" src="./assets/logo.jpg" alt="Logotipo POWER FITNESS" />
+  <header class="head">
+    <div class="head-wrap">
+      <a class="brand" href="#">
+        <img src="./assets/logo.jpg" alt="Logo POWER FITNESS" />
         <span>POWER FITNESS MXL</span>
       </a>
-      <button class="menu-toggle" aria-label="Abrir menú">☰</button>
-      <ul class="nav-links">
-        <li><a class="active" href="./index.html">Inicio</a></li>
-        <li><a href="./entrenamiento.html">Entrenamiento</a></li>
-        <li><a href="./contacto.html">Ubicación</a></li>
-        <li><a class="btn" href="#inscribirse">Inscríbete</a></li>
-      </ul>
+      <nav class="nav">
+        <a href="#piso">El Piso</a>
+        <a href="#resenas">Reseñas</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a class="pill-cta" href="https://wa.me/526861526988?text=Hola%2C%20quiero%20informes%20de%20POWER%20FITNESS%20MXL." target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
     </div>
   </header>
 
   <section class="hero">
     <div class="hero-grid">
       <div>
-        <span class="pill">⚡ 4.4 (62 opiniones) · Condesa, Mexicali · Hasta las 11:00 p.m.</span>
-        <h1>Enciende tu potencia y entrena a tu ritmo en POWER FITNESS MXL</h1>
+        <div class="kicker">Condesa · Mexicali, B.C.</div>
+        <h1>Entrena fuerte.<br /><span>Sin excusas de reloj.</span></h1>
         <p>
-          Gimnasio en Fraccionamiento Condesa, Mexicali, con equipo de fuerza, discos y mancuernas ordenados, apoyo de coaches y horario extendido hasta las 11:00 p.m.
+          Piso de entrenamiento en Fraccionamiento Condesa con máquinas, discos y mancuernas ordenados, apoyo de coaches y puertas abiertas hasta las 11:00 p.m.
         </p>
-        <div class="hero-actions">
-          <a class="btn" href="#inscribirse">Solicitar informes por WhatsApp</a>
-          <a class="btn btn-outline" href="./entrenamiento.html">Ver áreas de entrenamiento</a>
-        </div>
-        <div class="badges">
-          <span class="badge">✓ Abierto hasta las 11:00 p.m.</span>
-          <span class="badge">✓ Amigable con LGBTQ+</span>
-          <span class="badge">✓ Acompañamiento de coaches</span>
+        <div class="actions">
+          <a class="btn-primary" href="#ubicacion">Inscribirme o visitar</a>
+          <a class="btn-ghost" href="tel:+526861526988">686 152 6988</a>
         </div>
       </div>
 
-      <div class="card" id="inscribirse">
-        <h3 style="margin-bottom: 4px;">Empieza a entrenar hoy</h3>
-        <p style="margin-bottom: 14px;">Consulta planes y horarios directo por WhatsApp.</p>
-        <form id="gym-form">
-          <div class="form-group">
-            <label for="nombre">Tu nombre</label>
-            <input type="text" id="nombre" required placeholder="Ej. Alejandro Vega" />
-          </div>
-          <div class="form-group">
-            <label for="objetivo">Objetivo de entrenamiento</label>
-            <select id="objetivo">
-              <option>Fuerza y ganancia muscular</option>
-              <option>Acondicionamiento y pérdida de grasa</option>
-              <option>Principiante / rutina guiada</option>
-              <option>Visita o pase de prueba</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="horario">Horario preferido</label>
-            <select id="horario">
-              <option>Mañana</option>
-              <option>Tarde</option>
-              <option>Noche (hasta las 11:00 p.m.)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="notas">Comentarios (opcional)</label>
-            <textarea id="notas" rows="2" placeholder="Dudas sobre mensualidad o rutinas"></textarea>
-          </div>
-          <button class="btn" type="submit" style="width: 100%;">Enviar por WhatsApp</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Áreas y enfoque en POWER FITNESS MXL</h2>
-        <p>Todo lo necesario para cumplir tus rutinas en un espacio de respeto y energía.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <span class="tag">Fuerza</span>
-          <h3>Máquinas, Discos y Mancuernas</h3>
-          <p>Equipo organizado y de fácil acceso para trabajar grupos musculares completos en tus sesiones.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Guía</span>
-          <h3>Acompañamiento de Coaches</h3>
-          <p>Instructores en piso para orientarte en técnica, ejecución y progresión de rutinas.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Horario</span>
-          <h3>Amplia Disponibilidad</h3>
-          <p>Abierto hasta las 11:00 p.m. para que entrenes después del trabajo o la escuela en Mexicali.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <h2>Reseñas de la comunidad</h2>
-        <p>Calificación de 4.4 estrellas con 62 opiniones en Google Maps.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div style="color: var(--primary); font-weight: 700; margin-bottom: 8px;">★★★★★</div>
-          <p style="color: var(--text);">“Recomendado, muy buen lugar para entrenar 👌”</p>
-          <p style="margin-top: 10px; font-size: 0.88rem;"><strong>— Miembro en Google Maps</strong></p>
-        </div>
-        <div class="card">
-          <div style="color: var(--primary); font-weight: 700; margin-bottom: 8px;">★★★★★</div>
-          <p style="color: var(--text);">“Está muy bien cuidado, hay un instructor por todas partes y la app ayuda mucho con los entrenamientos.”</p>
-          <p style="margin-top: 10px; font-size: 0.88rem;"><strong>— Angel Dominguez</strong> · Local Guide</p>
-        </div>
-        <div class="card">
-          <div style="color: var(--primary); font-weight: 700; margin-bottom: 8px;">★★★★☆</div>
-          <p style="color: var(--text);">“Muy bien equipado... Contamos con variedad de máquinas para que las rutinas sean completas, discos y mancuernas en orden.”</p>
-          <p style="margin-top: 10px; font-size: 0.88rem;"><strong>— Rodrigo Hernandez Castro &amp; Equipo</strong></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-grid">
-      <div>
-        <h4>POWER FITNESS MXL</h4>
-        <p style="font-size: 0.92rem;">Gimnasio en Condesa, Mexicali, B.C. · Abierto hasta las 11:00 p.m.</p>
-      </div>
-      <div>
-        <h4>Secciones</h4>
-        <ul>
-          <li><a href="./index.html">Inicio</a></li>
-          <li><a href="./entrenamiento.html">Entrenamiento</a></li>
-          <li><a href="./contacto.html">Ubicación y Contacto</a></li>
+      <aside class="emblem-box">
+        <img src="./assets/logo.jpg" alt="Emblema POWER FITNESS" />
+        <ul class="spec-list">
+          <li><span>Horario</span><span>Hasta las 11:00 p.m.</span></li>
+          <li><span>Calificación</span><span>4.4 ★ (62)</span></li>
+          <li><span>Zona</span><span>Condesa, 21395</span></li>
+          <li><span>Ambiente</span><span>LGBTQ+ Friendly</span></li>
         </ul>
+      </aside>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="strip-grid">
+      <div class="strip-cell">
+        <div class="strip-num">11:00 PM</div>
+        <div class="strip-lbl">Cierre nocturno en Condesa</div>
       </div>
-      <div>
-        <h4>Contacto</h4>
-        <ul>
-          <li>📞 <a href="tel:+526861526988">686 152 6988</a></li>
-          <li>💬 <a href="https://wa.me/526861526988" target="_blank" rel="noopener">WhatsApp Directo</a></li>
-          <li>🌐 <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a></li>
-        </ul>
+      <div class="strip-cell">
+        <div class="strip-num">4.4 / 5</div>
+        <div class="strip-lbl">62 reseñas en Google Maps</div>
       </div>
-      <div>
-        <h4>Dirección</h4>
-        <p style="font-size: 0.9rem;">P.º de las Bárcenas 200-Loc 4, Condesa, 21395 Mexicali, B.C.</p>
+      <div class="strip-cell">
+        <div class="strip-num">COACHES</div>
+        <div class="strip-lbl">Guía y apoyo en piso</div>
+      </div>
+      <div class="strip-cell">
+        <div class="strip-num">QR WI-FI</div>
+        <div class="strip-lbl">Conexión rápida para socios</div>
       </div>
     </div>
-    <div class="copyright">© 2026 POWER FITNESS MXL · Mexicali, Baja California.</div>
+  </div>
+
+  <section class="wrap" id="piso">
+    <div class="sec-top">
+      <h2>Cómo se entrena aquí</h2>
+      <small>P.º de las Bárcenas 200-Loc 4, Condesa</small>
+    </div>
+    <div class="rows">
+      <div class="row-item">
+        <div class="row-idx">01</div>
+        <div class="row-title">Pesas y Máquinas</div>
+        <div class="row-desc">Discos, mancuernas y aparatos en orden para armar rutinas completas de fuerza, hipertrofia o acondicionamiento.</div>
+      </div>
+      <div class="row-item">
+        <div class="row-idx">02</div>
+        <div class="row-title">Entrenadores en Piso</div>
+        <div class="row-desc">Instructores disponibles para orientarte en técnica, uso del equipo y progresión de entrenamiento.</div>
+      </div>
+      <div class="row-item">
+        <div class="row-idx">03</div>
+        <div class="row-title">Turno Nocturno</div>
+        <div class="row-desc">Ideal para quienes trabajan o estudian en Mexicali y buscan entrenar con calma hasta las 11:00 p.m.</div>
+      </div>
+      <div class="row-item">
+        <div class="row-idx">04</div>
+        <div class="row-title">Respeto e Inclusión</div>
+        <div class="row-desc">Gimnasio amigable con LGBTQ+ enfocado en entrenar con disciplina y buen trato.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="resenas" style="padding-top: 16px;">
+    <div class="sec-top">
+      <h2>Voces del gimnasio</h2>
+      <small>Comentarios reales en Google</small>
+    </div>
+    <div class="quotes">
+      <blockquote class="quote-block">
+        <p>“Recomendado, muy buen lugar para entrenar 👌”</p>
+        <cite>Socio en Google Maps</cite>
+      </blockquote>
+      <blockquote class="quote-block">
+        <p>“Está muy bien cuidado, hay un instructor por todas partes y la app ayuda mucho con los entrenamientos.”</p>
+        <cite>Angel Dominguez · Local Guide</cite>
+      </blockquote>
+      <blockquote class="quote-block">
+        <p>“Contamos con variedad de máquinas para que las rutinas sean completas, discos y mancuernas en orden.”</p>
+        <cite>Equipo POWER FITNESS MXL</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="wrap" id="ubicacion">
+    <div class="sec-top">
+      <h2>Visita o escríbenos</h2>
+      <small>Plus Code: HMW2+J3 · Mexicali, B.C.</small>
+    </div>
+    <div class="split">
+      <form class="panel" id="waForm">
+        <h3 style="margin-bottom: 16px; text-transform: uppercase; font-size: 1.1rem;">Mensaje directo por WhatsApp</h3>
+        <div class="field">
+          <label for="nom">Nombre</label>
+          <input id="nom" type="text" required placeholder="Tu nombre" />
+        </div>
+        <div class="field">
+          <label for="plan">Qué buscas</label>
+          <select id="plan">
+            <option>Mensualidad / inscripción</option>
+            <option>Visita o pase de prueba</option>
+            <option>Horarios y rutinas</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="turno">Horario habitual</label>
+          <select id="turno">
+            <option>Mañana</option>
+            <option>Tarde</option>
+            <option>Noche (hasta las 11 p.m.)</option>
+          </select>
+        </div>
+        <button class="btn-primary" type="submit" style="width: 100%; border: 0; cursor: pointer;">Enviar a 686 152 6988</button>
+      </form>
+
+      <div class="map-box">
+        <iframe
+          title="Mapa POWER FITNESS MXL"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=P.+de+las+B%C3%A1rcenas+200,+Condesa,+21395+Mexicali,+B.C.&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    POWER FITNESS MXL · P.º de las Bárcenas 200-Loc 4, Condesa, 21395 Mexicali, B.C. · Tel. 686 152 6988
   </footer>
 
-  <a class="wa-float" href="https://wa.me/526861526988?text=Hola%2C%20quisiera%20informes%20de%20POWER%20FITNESS%20MXL." target="_blank" rel="noopener">💬 WhatsApp</a>
-  <script src="./app.js"></script>
+  <script>
+    document.getElementById("waForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nom = document.getElementById("nom").value.trim();
+      const plan = document.getElementById("plan").value;
+      const turno = document.getElementById("turno").value;
+      const texto = `Hola POWER FITNESS MXL, soy ${nom}. Me interesa: ${plan} (horario: ${turno}).`;
+      window.open("https://wa.me/526861526988?text=" + encodeURIComponent(texto), "_blank", "noopener");
+    });
+  </script>
 </body>
 </html>
